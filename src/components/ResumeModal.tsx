@@ -45,7 +45,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
       >
         <header className="modal-header">
           <div>
-            <span className="mono-badge">MASTER RESUME</span>
+            <span className="mono-badge">
+              COMPREHENSIVE MASTER RESUME (ALL DISCIPLINES)
+            </span>
             <h2 id="resume-modal-title">{PROFILE.name}</h2>
           </div>
           <div className="resume-header-actions">
@@ -110,10 +112,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
             <h4>Profile Summary</h4>
             <p>
               Final-year B.Tech (Artificial Intelligence &amp; Machine Learning) student building
-              practical AI-powered applications, agentic coding/RAG workflows, full-stack
-              TypeScript/MERN web applications, and FastAPI backend services. Experienced across
-              internships, research-track summer programmes, and hands-on engineering builds with
-              strong foundations in debugging, testing, data processing, and deployment.
+              practical AI-powered applications, self-correcting agentic coding and RAG
+              workflows, backend REST APIs, and full-stack web applications. Experienced across
+              internships, research-track summer programmes, and structured data/security
+              pipelines with strong foundations in debugging, verification, and delivery.
             </p>
           </section>
 
@@ -126,47 +128,22 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
               </div>
               <div className="resume-right">
                 <span>
-                  {EDUCATION.period} (Final-year student)
+                  {EDUCATION.period} ({EDUCATION.periodNote})
                 </span>
-                <div>CGPA: {EDUCATION.cgpa} (subject to confirmation)</div>
+                <div>
+                  CGPA: {EDUCATION.cgpa} ({EDUCATION.cgpaNote})
+                </div>
               </div>
             </div>
-          </section>
-
-          <section className="resume-sec">
-            <h4>Internships &amp; Technical Programs</h4>
-            <div className="resume-list">
-              {EXPERIENCES.map((exp) => (
-                <div key={exp.id} className="resume-item">
-                  <div className="resume-row">
-                    <strong>
-                      {exp.organization} — {exp.roleTitle}
-                    </strong>
-                    <span className="mono-inline">{exp.category}</span>
-                  </div>
-                  <p>{exp.description}</p>
-                </div>
+            <ul className="cs-list" style={{ marginTop: '0.45rem' }}>
+              {EDUCATION.highlights.map((hl, idx) => (
+                <li key={idx}>{hl}</li>
               ))}
-            </div>
+            </ul>
           </section>
 
           <section className="resume-sec">
-            <h4>Selected Technical Projects</h4>
-            <div className="resume-list">
-              {PROJECTS.map((proj) => (
-                <div key={proj.slug} className="resume-item">
-                  <div className="resume-row">
-                    <strong>{proj.title}</strong>
-                    <span className="mono-inline">{proj.category}</span>
-                  </div>
-                  <p>{proj.description}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="resume-sec">
-            <h4>Technical Skills</h4>
+            <h4>Technical Skills (Complete Portfolio Matrix)</h4>
             <div className="resume-skills-grid">
               {SKILL_GROUPS.map((g) => (
                 <div key={g.id}>
@@ -178,15 +155,93 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
           </section>
 
           <section className="resume-sec">
-            <h4>Leadership, Community &amp; Certifications</h4>
-            <p>
-              <strong>Leadership:</strong>{' '}
-              {LEADERSHIP_ITEMS.map((l) => l.title).join(' · ')}
-            </p>
-            <p>
-              <strong>Credential Tracks:</strong>{' '}
-              {CERTIFICATION_CATEGORIES.map((c) => c.category).join(' · ')}
-            </p>
+            <h4>Internships, Selected Roles &amp; Technical Programs</h4>
+            <div className="resume-list">
+              {EXPERIENCES.map((exp) => (
+                <div key={exp.id} className="resume-item">
+                  <div className="resume-row">
+                    <strong>
+                      {exp.organization} — {exp.roleTitle}
+                    </strong>
+                    <span className="mono-inline">
+                      {exp.category} · {exp.period}
+                    </span>
+                  </div>
+                  <p>{exp.description}</p>
+                  <ul className="cs-list" style={{ marginTop: '0.25rem' }}>
+                    {exp.highlights.map((hl, i) => (
+                      <li key={i}>{hl}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="resume-sec">
+            <h4>Technical Projects</h4>
+            <div className="resume-list">
+              {PROJECTS.map((proj) => (
+                <div key={proj.slug} className="resume-item">
+                  <div className="resume-row">
+                    <strong>{proj.title}</strong>
+                    <span className="mono-inline">
+                      {proj.category} · {proj.status}
+                    </span>
+                  </div>
+                  <p>{proj.description}</p>
+                  <p className="resume-tech-line">
+                    <strong>Technologies:</strong> {proj.technologies.join(', ')}
+                    {proj.githubUrl ? (
+                      <>
+                        {' '}
+                        ·{' '}
+                        <a
+                          href={proj.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Repository
+                        </a>
+                      </>
+                    ) : (
+                      <> · {proj.githubNote}</>
+                    )}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="resume-sec">
+            <h4>Leadership &amp; Community</h4>
+            <div className="resume-list">
+              {LEADERSHIP_ITEMS.map((item) => (
+                <div key={item.id} className="resume-item">
+                  <div className="resume-row">
+                    <strong>{item.title}</strong>
+                    <span className="mono-inline">{item.type}</span>
+                  </div>
+                  <p>{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="resume-sec">
+            <h4>Certifications &amp; Technical Learning</h4>
+            <div className="resume-list">
+              {CERTIFICATION_CATEGORIES.map((cat) => (
+                <div key={cat.id} className="resume-item">
+                  <strong>{cat.category}: </strong>
+                  <span>
+                    {cat.items
+                      .map((it) => `${it.name} (${it.issuer})`)
+                      .join(' · ')}
+                  </span>
+                </div>
+              ))}
+            </div>
           </section>
         </div>
       </div>

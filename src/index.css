@@ -2106,6 +2106,16 @@ a {
   color: var(--text-primary);
 }
 
+.resume-tech-line {
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+}
+
+.resume-tech-line a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+
 /* RESPONSIVE */
 @media (max-width: 1024px) {
   .pillars-grid,
