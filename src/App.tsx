@@ -387,7 +387,7 @@ export function App() {
                   className="text-action-link"
                 >
                   <Mail size={14} />
-                  <span>{PROFILE.email}</span>
+                  <span>Email Me ({PROFILE.email})</span>
                 </a>
                 <a
                   href={PROFILE.linkedinUrl}
@@ -867,7 +867,7 @@ export function App() {
                   >
                     <Mail size={18} />
                     <div>
-                      <strong>Direct Email</strong>
+                      <strong>Email Me</strong>
                       <span>{PROFILE.email}</span>
                     </div>
                     <ExternalLink size={15} className="link-arrow" />
@@ -927,6 +927,13 @@ export function App() {
                     <Briefcase size={16} />
                     <span>View Resume Online</span>
                   </button>
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="btn btn-ghost"
+                  >
+                    <Mail size={16} />
+                    <span>Email Me</span>
+                  </a>
                 </div>
               </div>
 
