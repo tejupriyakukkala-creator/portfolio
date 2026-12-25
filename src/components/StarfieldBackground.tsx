@@ -46,6 +46,7 @@ export const StarfieldBackground: React.FC = () => {
     let shootingStars: ShootingStar[] = [];
     let animationFrameId = 0;
     let lastTime = performance.now();
+    let lastRenderTime = 0;
     let nextMeteorIn = 2.4;
 
     const createStars = () => {
@@ -212,10 +213,26 @@ export const StarfieldBackground: React.FC = () => {
     };
 
     const tick = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.08);
-      lastTime = now;
-      drawFrame(now, dt);
+      if (document.visibilityState === 'hidden') {
+        lastTime = now;
+        return;
+      }
+      // Cap starfield canvas redraws to ~32fps for smooth motion with low CPU/battery impact
+      if (now - lastRenderTime >= 30) {
+        const dt = Math.min((now - lastTime) / 1000, 0.08);
+        lastTime = now;
+        lastRenderTime = now;
+        drawFrame(now, dt);
+      }
       if (!prefersReduced) {
+        animationFrameId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible' && !prefersReduced) {
+        lastTime = performance.now();
+        window.cancelAnimationFrame(animationFrameId);
         animationFrameId = window.requestAnimationFrame(tick);
       }
     };
@@ -237,11 +254,13 @@ export const StarfieldBackground: React.FC = () => {
     }
 
     window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     motionQuery.addEventListener('change', handleMotionChange);
 
     return () => {
       window.cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       motionQuery.removeEventListener('change', handleMotionChange);
     };
   }, []);

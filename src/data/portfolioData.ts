@@ -55,10 +55,12 @@ export interface ProjectItem {
   description: string;
   technologies: string[];
   roles: RoleId[];
-  githubUrl: string;
+  githubUrl?: string;
   githubNote: string;
   liveDemoUrl?: string;
   liveDemoNote?: string;
+  screenshotUrl?: string;
+  screenshotAlt?: string;
   previewKind:
     | 'nutrition'
     | 'coding-agent'
@@ -114,6 +116,8 @@ export const PROFILE = {
   ],
   location: 'Hyderabad, Telangana, India',
   degree: 'B.Tech – Artificial Intelligence and Machine Learning',
+  email: 'tejupriyakukkala@gmail.com',
+  portfolioUrl: 'https://portfolio-phi-henna-53.vercel.app',
   linkedinUrl: 'https://www.linkedin.com/in/tejupriya/',
   githubUrl: 'https://github.com/tejupriyakukkala-creator',
   resumeFile: './Teju_Priya_Kukkala_Resume.pdf',
@@ -390,8 +394,7 @@ export const PROJECTS: ProjectItem[] = [
       'Multi-Agent Workflows',
     ],
     roles: ['all', 'ai-ml', 'genai-agents', 'data-analytics'],
-    githubUrl: 'https://github.com/tejupriyakukkala-creator',
-    githubNote: 'Available via GitHub profile',
+    githubNote: 'Repository coming soon · Concept / prototype',
     previewKind: 'nutrition',
     caseStudy: {
       problemStatement:
@@ -458,8 +461,10 @@ export const PROJECTS: ProjectItem[] = [
       'CLI Automation',
     ],
     roles: ['all', 'genai-agents', 'ai-ml', 'sde-fullstack', 'qa-cloud-auto'],
-    githubUrl: 'https://github.com/tejupriyakukkala-creator',
-    githubNote: 'Internship work — architecture & learnings documented; private org code respected',
+    githubUrl: 'https://github.com/tejupriyakukkala-creator/-Self-Correcting-Code-Agent-Studio',
+    githubNote: 'Public repository: -Self-Correcting-Code-Agent-Studio',
+    liveDemoUrl: 'https://self-correcting-code-agent-studio-five.vercel.app',
+    liveDemoNote: 'Live Vercel deployment',
     previewKind: 'coding-agent',
     caseStudy: {
       problemStatement:
@@ -527,8 +532,8 @@ export const PROJECTS: ProjectItem[] = [
       'Cybersecurity',
     ],
     roles: ['all', 'ai-ml', 'data-analytics', 'qa-cloud-auto'],
-    githubUrl: 'https://github.com/tejupriyakukkala-creator',
-    githubNote: 'Available via GitHub profile',
+    githubUrl: 'https://github.com/tejupriyakukkala-creator/infosys',
+    githubNote: 'Public ITBIS repository (endpoint collector, backend & SOC dashboard)',
     previewKind: 'threat',
     caseStudy: {
       problemStatement:
@@ -596,8 +601,10 @@ export const PROJECTS: ProjectItem[] = [
       'Responsive UI',
     ],
     roles: ['all', 'sde-fullstack', 'genai-agents'],
-    githubUrl: 'https://github.com/tejupriyakukkala-creator',
-    githubNote: 'Available via GitHub profile',
+    githubUrl: 'https://github.com/tejupriyakukkala-creator/to-do',
+    githubNote: 'Public repository with screenshots & implementation notes',
+    screenshotUrl: './images/projects/taskflow-dashboard.png',
+    screenshotAlt: 'TaskFlow productivity application dashboard interface',
     previewKind: 'taskflow',
     caseStudy: {
       problemStatement:
@@ -663,8 +670,7 @@ export const PROJECTS: ProjectItem[] = [
       'Backend Architecture',
     ],
     roles: ['all', 'data-analytics', 'sde-fullstack'],
-    githubUrl: 'https://github.com/tejupriyakukkala-creator',
-    githubNote: 'Concept & architecture documentation on GitHub profile',
+    githubNote: 'Concept / prototype · Repository coming soon',
     previewKind: 'food-rescue',
     caseStudy: {
       problemStatement:
@@ -731,8 +737,10 @@ export const PROJECTS: ProjectItem[] = [
       'Backend Validation',
     ],
     roles: ['all', 'sde-fullstack', 'data-analytics', 'qa-cloud-auto'],
-    githubUrl: 'https://github.com/tejupriyakukkala-creator',
-    githubNote: 'Available via GitHub profile',
+    githubUrl: 'https://github.com/tejupriyakukkala-creator/Mini-B2B-RFQ-Marketplace',
+    githubNote: 'Public repository: Mini-B2B-RFQ-Marketplace',
+    liveDemoUrl: 'https://mini-b2-b-rfq-marketplace.vercel.app',
+    liveDemoNote: 'Live Vercel deployment',
     previewKind: 'rfq',
     caseStudy: {
       problemStatement:
@@ -800,8 +808,10 @@ export const PROJECTS: ProjectItem[] = [
       'REST APIs',
     ],
     roles: ['all', 'sde-fullstack', 'qa-cloud-auto'],
-    githubUrl: 'https://github.com/tejupriyakukkala-creator',
-    githubNote: 'Available via GitHub profile',
+    githubUrl: 'https://github.com/tejupriyakukkala-creator/Trizen-',
+    githubNote: 'Public ServiceHub MERN repository (Trizen-)',
+    liveDemoUrl: 'https://trizen-lilac.vercel.app',
+    liveDemoNote: 'Live Vercel deployment',
     previewKind: 'onboarding',
     caseStudy: {
       problemStatement:
@@ -866,8 +876,8 @@ export const PROJECTS: ProjectItem[] = [
       'Hackathon Prototype',
     ],
     roles: ['all', 'genai-agents', 'sde-fullstack'],
-    githubUrl: 'https://github.com/tejupriyakukkala-creator',
-    githubNote: 'Hackathon concept & exploration on GitHub profile',
+    githubUrl: 'https://github.com/tejupriyakukkala-creator/NovaOS',
+    githubNote: 'Public hackathon repository: NovaOS',
     previewKind: 'nova',
     caseStudy: {
       problemStatement:

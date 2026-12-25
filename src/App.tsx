@@ -158,9 +158,25 @@ export function App() {
     }
   };
 
+  const mailtoHref = useMemo(() => {
+    const subject = visitorRole
+      ? `Opportunity: ${visitorRole} — ${PROFILE.name}`
+      : `Engineering Opportunity — ${PROFILE.name}`;
+    const bodyLines = [
+      `Hi Teju Priya,`,
+      '',
+      visitorMessage || 'I reviewed your portfolio and would like to connect regarding an opportunity.',
+      '',
+      visitorName ? `Regards,\n${visitorName}` : '',
+    ]
+      .filter((line, idx, arr) => !(line === '' && arr[idx - 1] === ''))
+      .join('\n');
+    return `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+  }, [visitorName, visitorRole, visitorMessage]);
+
   const handleCopyOutreach = async () => {
     const summary = [
-      `To: ${PROFILE.name} (${PROFILE.linkedinUrl})`,
+      `To: ${PROFILE.name} <${PROFILE.email}>`,
       visitorName ? `From: ${visitorName}` : '',
       visitorRole ? `Regarding Role: ${visitorRole}` : '',
       visitorMessage ? `Message: ${visitorMessage}` : 'Interested in discussing engineering opportunities.',
@@ -177,8 +193,20 @@ export function App() {
     }
   };
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
+
   return (
     <div className="app-shell">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <StarfieldBackground />
 
       {/* Top Navigation */}
@@ -287,7 +315,7 @@ export function App() {
         )}
       </header>
 
-      <main className="main-content">
+      <main id="main-content" className="main-content">
         {/* HERO SECTION */}
         <section id="home" className="hero-section">
           <div className="section-inner hero-grid">
@@ -355,6 +383,13 @@ export function App() {
                   <span>Interactive Master Resume View</span>
                 </button>
                 <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="text-action-link"
+                >
+                  <Mail size={14} />
+                  <span>{PROFILE.email}</span>
+                </a>
+                <a
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -382,6 +417,10 @@ export function App() {
                 <img
                   src={PROFILE.photoUrl}
                   alt="Portrait of Teju Priya Kukkala"
+                  width={713}
+                  height={1024}
+                  decoding="async"
+                  fetchPriority="high"
                   className="portrait-image"
                 />
               </div>
@@ -610,7 +649,12 @@ export function App() {
                     key={project.slug}
                     className={`project-card ${isMatch ? 'is-highlighted' : ''}`}
                   >
-                    <ProjectPreview kind={project.previewKind} title={project.title} />
+                    <ProjectPreview
+                      kind={project.previewKind}
+                      title={project.title}
+                      screenshotUrl={project.screenshotUrl}
+                      screenshotAlt={project.screenshotAlt}
+                    />
 
                     <div className="project-card-body">
                       <div className="project-meta-top">
@@ -646,26 +690,33 @@ export function App() {
                       </button>
 
                       <div className="project-ext-links">
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="icon-link-btn"
-                          title={project.githubNote}
-                          aria-label={`GitHub repository for ${project.title}`}
-                        >
-                          <GithubIcon size={16} />
-                        </a>
+                        {project.githubUrl ? (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="icon-link-btn"
+                            title={project.githubNote}
+                            aria-label={`Source repository for ${project.title}`}
+                          >
+                            <GithubIcon size={16} />
+                          </a>
+                        ) : (
+                          <span className="repo-status-badge" title={project.githubNote}>
+                            {project.githubNote.includes('Concept') ? 'Concept / prototype' : 'Repo coming soon'}
+                          </span>
+                        )}
                         {project.liveDemoUrl && (
                           <a
                             href={project.liveDemoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="icon-link-btn"
-                            title="Open live demo"
+                            className="demo-pill-btn"
+                            title={project.liveDemoNote ?? 'Open live demo'}
                             aria-label={`Live demo for ${project.title}`}
                           >
-                            <ExternalLink size={16} />
+                            <ExternalLink size={14} />
+                            <span>Live Demo</span>
                           </a>
                         )}
                       </div>
@@ -824,6 +875,18 @@ export function App() {
 
                 <div className="contact-links-stack">
                   <a
+                    href={`mailto:${PROFILE.email}`}
+                    className="contact-link-card"
+                  >
+                    <Mail size={18} />
+                    <div>
+                      <strong>Direct Email</strong>
+                      <span>{PROFILE.email}</span>
+                    </div>
+                    <ExternalLink size={15} className="link-arrow" />
+                  </a>
+
+                  <a
                     href={PROFILE.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -920,9 +983,13 @@ export function App() {
                 </div>
 
                 <div className="composer-actions">
+                  <a href={mailtoHref} className="btn btn-primary">
+                    <Mail size={16} />
+                    <span>Open Email Draft</span>
+                  </a>
                   <button
                     type="button"
-                    className="btn btn-primary"
+                    className="btn btn-secondary"
                     onClick={handleCopyOutreach}
                   >
                     {copiedContact ? <Check size={16} /> : <Copy size={16} />}
@@ -932,10 +999,10 @@ export function App() {
                     href={PROFILE.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-secondary"
+                    className="btn btn-ghost"
                   >
                     <LinkedinIcon size={16} />
-                    <span>Message on LinkedIn</span>
+                    <span>LinkedIn</span>
                   </a>
                 </div>
               </div>
@@ -953,6 +1020,7 @@ export function App() {
             </span>
           </div>
           <div className="footer-links">
+            <a href={`mailto:${PROFILE.email}`}>Email</a>
             <a href={PROFILE.linkedinUrl} target="_blank" rel="noopener noreferrer">
               LinkedIn
             </a>

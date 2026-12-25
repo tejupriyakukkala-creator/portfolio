@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, Download, Printer, MapPin, ExternalLink } from 'lucide-react';
+import { X, Download, Printer, MapPin, ExternalLink, Mail } from 'lucide-react';
 import {
   PROFILE,
   EDUCATION,
@@ -86,6 +86,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
               <span>
                 <MapPin size={13} /> {PROFILE.location}
               </span>
+              <a href={`mailto:${PROFILE.email}`}>
+                <Mail size={13} /> {PROFILE.email}
+              </a>
               <a
                 href={PROFILE.linkedinUrl}
                 target="_blank"

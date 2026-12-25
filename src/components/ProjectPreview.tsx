@@ -4,13 +4,46 @@ import type { ProjectItem } from '../data/portfolioData';
 interface ProjectPreviewProps {
   kind: ProjectItem['previewKind'];
   title: string;
+  screenshotUrl?: string;
+  screenshotAlt?: string;
 }
 
 /**
- * Renders a crisp, cohesive, dark-observatory schematic UI preview for each project
- * without relying on external third-party Dribbble image URLs that may break or mismatch.
+ * Renders either a genuine lazy-loaded application screenshot when available
+ * or a cohesive cosmic architecture schematic for concept/backend-first projects.
  */
-export const ProjectPreview: React.FC<ProjectPreviewProps> = ({ kind, title }) => {
+export const ProjectPreview: React.FC<ProjectPreviewProps> = ({
+  kind,
+  title,
+  screenshotUrl,
+  screenshotAlt,
+}) => {
+  if (screenshotUrl) {
+    return (
+      <div className="project-preview project-preview-shot">
+        <div className="preview-topbar">
+          <span className="preview-dots">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="preview-label">LIVE UI SCREENSHOT</span>
+        </div>
+        <div className="preview-screenshot-wrap">
+          <img
+            src={screenshotUrl}
+            alt={screenshotAlt ?? `${title} application screenshot`}
+            width={1920}
+            height={912}
+            loading="lazy"
+            decoding="async"
+            className="preview-screenshot-img"
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="project-preview" aria-label={`${title} architecture preview`}>
       <div className="preview-topbar">
@@ -19,7 +52,9 @@ export const ProjectPreview: React.FC<ProjectPreviewProps> = ({ kind, title }) =
           <i />
           <i />
         </span>
-        <span className="preview-label">{kind.replace('-', ' ').toUpperCase()}</span>
+        <span className="preview-label">
+          ARCHITECTURE · {kind.replace('-', ' ').toUpperCase()}
+        </span>
       </div>
 
       {kind === 'nutrition' && (

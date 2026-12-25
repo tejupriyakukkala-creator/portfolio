@@ -71,7 +71,12 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
 
         <div className="modal-body">
           <div className="modal-hero-preview">
-            <ProjectPreview kind={project.previewKind} title={project.title} />
+            <ProjectPreview
+              kind={project.previewKind}
+              title={project.title}
+              screenshotUrl={project.screenshotUrl}
+              screenshotAlt={project.screenshotAlt}
+            />
           </div>
 
           <div className="case-study-grid">
@@ -160,16 +165,20 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           </section>
 
           <footer className="modal-footer-links">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              <GithubIcon size={16} />
-              <span>View GitHub Profile</span>
-            </a>
-            {project.liveDemoUrl ? (
+            {project.githubUrl ? (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+              >
+                <GithubIcon size={16} />
+                <span>View Repository</span>
+              </a>
+            ) : (
+              <span className="repo-status-badge">{project.githubNote}</span>
+            )}
+            {project.liveDemoUrl && (
               <a
                 href={project.liveDemoUrl}
                 target="_blank"
@@ -177,9 +186,10 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
                 className="btn btn-secondary"
               >
                 <ExternalLink size={16} />
-                <span>Live Demo</span>
+                <span>Open Live Demo</span>
               </a>
-            ) : (
+            )}
+            {project.githubUrl && (
               <span className="demo-note">{project.githubNote}</span>
             )}
           </footer>
