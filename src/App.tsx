@@ -706,19 +706,6 @@ export function App() {
                             {project.githubNote.includes('Concept') ? 'Concept / prototype' : 'Repo coming soon'}
                           </span>
                         )}
-                        {project.liveDemoUrl && (
-                          <a
-                            href={project.liveDemoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="demo-pill-btn"
-                            title={project.liveDemoNote ?? 'Open live demo'}
-                            aria-label={`Live demo for ${project.title}`}
-                          >
-                            <ExternalLink size={14} />
-                            <span>Live Demo</span>
-                          </a>
-                        )}
                       </div>
                     </footer>
                   </article>

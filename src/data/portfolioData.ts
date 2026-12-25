@@ -57,8 +57,6 @@ export interface ProjectItem {
   roles: RoleId[];
   githubUrl?: string;
   githubNote: string;
-  liveDemoUrl?: string;
-  liveDemoNote?: string;
   screenshotUrl?: string;
   screenshotAlt?: string;
   previewKind:
@@ -463,8 +461,6 @@ export const PROJECTS: ProjectItem[] = [
     roles: ['all', 'genai-agents', 'ai-ml', 'sde-fullstack', 'qa-cloud-auto'],
     githubUrl: 'https://github.com/tejupriyakukkala-creator/-Self-Correcting-Code-Agent-Studio',
     githubNote: 'Public repository: -Self-Correcting-Code-Agent-Studio',
-    liveDemoUrl: 'https://self-correcting-code-agent-studio-five.vercel.app',
-    liveDemoNote: 'Live Vercel deployment',
     previewKind: 'coding-agent',
     caseStudy: {
       problemStatement:
@@ -739,8 +735,6 @@ export const PROJECTS: ProjectItem[] = [
     roles: ['all', 'sde-fullstack', 'data-analytics', 'qa-cloud-auto'],
     githubUrl: 'https://github.com/tejupriyakukkala-creator/Mini-B2B-RFQ-Marketplace',
     githubNote: 'Public repository: Mini-B2B-RFQ-Marketplace',
-    liveDemoUrl: 'https://mini-b2-b-rfq-marketplace.vercel.app',
-    liveDemoNote: 'Live Vercel deployment',
     previewKind: 'rfq',
     caseStudy: {
       problemStatement:
@@ -810,8 +804,6 @@ export const PROJECTS: ProjectItem[] = [
     roles: ['all', 'sde-fullstack', 'qa-cloud-auto'],
     githubUrl: 'https://github.com/tejupriyakukkala-creator/Trizen-',
     githubNote: 'Public ServiceHub MERN repository (Trizen-)',
-    liveDemoUrl: 'https://trizen-lilac.vercel.app',
-    liveDemoNote: 'Live Vercel deployment',
     previewKind: 'onboarding',
     caseStudy: {
       problemStatement:

@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import {
   X,
-  ExternalLink,
   Layers,
   AlertTriangle,
   CheckCircle2,
@@ -177,17 +176,6 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               </a>
             ) : (
               <span className="repo-status-badge">{project.githubNote}</span>
-            )}
-            {project.liveDemoUrl && (
-              <a
-                href={project.liveDemoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-              >
-                <ExternalLink size={16} />
-                <span>Open Live Demo</span>
-              </a>
             )}
             {project.githubUrl && (
               <span className="demo-note">{project.githubNote}</span>

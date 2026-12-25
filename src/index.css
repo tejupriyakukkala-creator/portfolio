@@ -1434,26 +1434,6 @@ a {
   color: var(--text-secondary);
 }
 
-.demo-pill-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.38rem 0.72rem;
-  border-radius: 8px;
-  border: 1px solid rgba(118, 215, 232, 0.38);
-  background: rgba(118, 215, 232, 0.12);
-  color: var(--accent-cyan);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 500;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.demo-pill-btn:hover {
-  background: rgba(118, 215, 232, 0.22);
-  transform: translateY(-1px);
-}
-
 /* SKILLS MATRIX */
 .skills-grid {
   display: grid;
